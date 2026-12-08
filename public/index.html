@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SelfHeal QA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <svg viewBox="0 0 48 52" width="52"><path d="M24 3 5 10v14c0 12 8 20 19 25 11-5 19-13 19-25V10z" fill="none" stroke="#6d5cff" stroke-width="4"/><path d="m15 26 7 7 12-14" fill="none" stroke="#6d5cff" stroke-width="4" stroke-linecap="round"/></svg>
+    <h1>SelfHeal QA</h1><p>Self-Healing Automation Framework</p>
+  </div>
+  <nav id="nav">
+    <a data-view="dashboard" class="active">▣ Dashboard</a>
+    <a data-view="runs">▶ Test Runs</a>
+    <a data-view="healing">✦ Self-Healing</a>
+    <a data-view="selectors">{ } Selectors</a>
+    <a data-view="reports">▮ Reports</a>
+    <a data-view="settings">⚙ Settings</a>
+  </nav>
+  <div class="auto">
+    <div class="bolt">⚡</div><b>Auto Recover Selectors</b>
+    <label class="switch"><input type="checkbox" id="auto" checked><span></span></label>
+  </div>
+  <small>Built with ♥ for QA Engineers</small>
+</aside>
+
+<main>
+  <header class="top">
+    <input class="search" placeholder="Search tests, selectors..." id="q">
+    <div class="user"><span class="bell">🔔<i>3</i></span><span class="avatar">SK</span> Suraj Kumar</div>
+  </header>
+
+  <!-- Dashboard -->
+  <section id="v-dashboard" class="view">
+    <div class="hero card">
+      <div>
+        <span class="pill">✦ AI Powered</span>
+        <h2>SelfHeal <em>QA</em></h2>
+        <p class="lead">Recover from certain broken selectors automatically.</p>
+        <p class="sub">Smarter Tests. Higher Success Rate.</p>
+        <button class="btn primary" id="run">Run New Test →</button>
+        <button class="btn ghost" id="demo">View Demo ▶</button>
+      </div>
+      <div class="flow">
+        <div>⛔ Broken Selector Detected</div><span>↓</span>
+        <div>✅ Auto Recovery Applied</div><span>↓</span>
+        <div>🏆 Test Passed</div>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="grid3">
+      <div class="card"><div class="ch"><h3>Performance Overview</h3><span class="chip">Last 30 Days ⌄</span></div><div id="chart"></div></div>
+      <div class="card">
+        <div class="ch"><h3>Self-Healing Process</h3></div>
+        <div class="steps"><div><b>🔍</b>Detect<br><small>Broken Selector</small></div>→<div><b>🪄</b>Apply<br><small>Recovery Logic</small></div>→<div><b>✔</b>Test<br><small>Passed</small></div></div>
+        <div class="success" id="healMsg">✔ Self-Healing Successful!<br><small>Test continued without manual intervention.</small></div>
+      </div>
+      <div class="card"><div class="ch"><h3>Recent Activity</h3><a class="link" data-go="healing">View All →</a></div><ul id="activity" class="act"></ul></div>
+    </div>
+
+    <div class="grid3b">
+      <div class="card"><div class="ch"><h3>Recent Test Runs</h3><a class="link" data-go="runs">View All →</a></div><table id="runs"></table></div>
+      <div class="card"><div class="ch"><h3>💡 Recovery Insights</h3><span class="chip">This Week ⌄</span></div>
+        <div class="ins"><div class="ring" id="ring"></div><ul id="insights"></ul></div>
+        <div class="banner" id="banner"></div></div>
+      <div class="card cta"><h3>Build More Reliable Tests</h3><p>Let SelfHeal QA handle broken selectors for you.</p><button class="btn light" data-go="selectors">Explore Features →</button></div>
+    </div>
+  </section>
+
+  <!-- Other views -->
+  <section id="v-runs" class="view hidden">
+    <div class="card">
+      <div class="ch"><h3>New Test</h3></div>
+      <div class="form">
+        <label>Test name<input id="t-name" placeholder="Login Flow Test"></label>
+        <label>Browser<select id="t-browser"><option>Chrome</option><option>Firefox</option><option>Edge</option></select></label>
+        <label>Page source<select id="t-src"><option value="url">Website URL</option><option value="html">Paste HTML</option></select></label>
+        <label id="l-url" class="wide">Page URL<input id="t-url" placeholder="https://example.com/login"></label>
+        <label id="l-html" class="wide hidden">Page HTML<textarea id="t-html" rows="6" placeholder="&lt;button id=&quot;login-btn&quot; type=&quot;submit&quot;&gt;Login&lt;/button&gt;"></textarea></label>
+        <label class="wide">Steps (one selector per line)<textarea id="t-steps" rows="4" placeholder="#email&#10;#login-btn"></textarea><small>Formats: #id, .class, text=Login, input[name="email"], button[type="submit"]</small></label>
+        <div class="wide"><button class="btn primary sm" id="t-add">Record &amp; Save Test</button></div>
+      </div>
+    </div>
+    <div class="card"><div class="ch"><h3>Saved Tests</h3><button class="btn primary sm" id="run2">Run All →</button></div><div id="runMsg" class="success hidden"></div><div id="tests"></div></div>
+    <div class="card"><div class="ch"><h3>All Test Runs</h3></div><table id="runsAll"></table></div>
+  </section>
+  <section id="v-healing" class="view hidden card"><div class="ch"><h3>Self-Healing Activity</h3></div><ul id="actAll" class="act"></ul></section>
+  <section id="v-selectors" class="view hidden card"><div class="ch"><h3>Healed Selectors</h3></div><table id="selAll"></table></section>
+  <section id="v-reports" class="view hidden card"><div class="ch"><h3>Reports</h3></div><p>Summary: <b id="repText"></b></p><a class="btn primary sm" id="dl" href="#">Download JSON report</a></section>
+  <section id="v-settings" class="view hidden card"><div class="ch"><h3>Settings</h3></div><p>Auto Recover Selectors is controlled from the sidebar switch. When it is OFF, a broken selector fails the test instead of being healed.</p></section>
+</main>
+<div id="modal" class="modal hidden"><div class="card"><h3>Edit page HTML</h3><p class="mut">Change ids/classes here to simulate a UI change, then run the test.</p><textarea id="m-html" rows="14"></textarea><div><button class="btn primary sm" id="m-save">Save</button><button class="btn ghost sm" id="m-cancel">Cancel</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>

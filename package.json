@@ -1,0 +1,1 @@
+{ "name": "selfheal-qa", "version": "1.0.0", "description": "Self-healing test automation dashboard", "main": "server.js", "scripts": { "start": "node server.js" } }
